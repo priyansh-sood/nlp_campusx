@@ -121,13 +121,13 @@ For a sequence of L words, the number of N-grams is:
 
 Compare:
 
-- `Priyansh loves Manvi`
-- `Manvi loves Priyansh`
+- `Dogs chase cats`
+- `Cats chase dogs`
 
 Unigram counts are identical, but their bigrams differ:
 
-- First sentence: `Priyansh loves`, `loves Manvi`
-- Second sentence: `Manvi loves`, `loves Priyansh`
+- First sentence: `Dogs chase`, `chase cats`
+- Second sentence: `Cats chase`, `chase dogs`
 
 N-grams preserve some local word order and can capture short phrases such as `not good` and `machine learning`.
 
@@ -137,8 +137,8 @@ N-grams preserve some local word order and can capture short phrases such as `no
 from sklearn.feature_extraction.text import CountVectorizer
 
 corpus = [
-    "Priyansh loves Manvi",
-    "Manvi loves Priyansh"
+    "Dogs chase cats",
+    "Cats chase dogs"
 ]
 
 cv = CountVectorizer(ngram_range=(1, 2))
