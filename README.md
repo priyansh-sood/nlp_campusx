@@ -14,7 +14,7 @@ A structured, practical set of notes for learning Natural Language Processing (N
 | Section | Topics |
 |---|---|
 | [01. NLP Pipeline](01-nlp-pipeline.md) | Data acquisition, text preparation, feature engineering, modelling, evaluation, deployment |
-| 02. Text Preprocessing | Coming next |
+| [02. Text Preprocessing](02-text-preprocessing.md) | Cleaning, normalization, spelling correction, stopwords, emojis, tokenization, stemming, lemmatization |
 | 03. Feature Engineering | Coming next |
 | 04. NLP with Machine Learning | Coming next |
 | 05. Deep Learning for NLP | Coming next |
