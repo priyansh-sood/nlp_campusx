@@ -57,9 +57,9 @@ The tags are called *hidden* because, at prediction time, the model receives the
 
 A first-order HMM assumes that the current hidden state depends only on the immediately preceding hidden state:
 
-\[
+$$
 P(t_i \mid t_1,\ldots,t_{i-1}) \approx P(t_i \mid t_{i-1})
-\]
+$$
 
 This is a simplifying modelling assumption. Natural-language context can extend beyond the previous tag, but the assumption makes the sequence model manageable.
 
@@ -69,9 +69,9 @@ This is a simplifying modelling assumption. Natural-language context can extend 
 
 The probability that a sentence begins with a particular tag:
 
-\[
+$$
 P(t_1)
-\]
+$$
 
 For example, P(DT) = 0.30 would mean that 30% of sentence starts in the training data have the tag DT, under the chosen counting setup.
 
@@ -79,25 +79,25 @@ For example, P(DT) = 0.30 would mean that 30% of sentence starts in the training
 
 The probability of the current tag given the previous tag:
 
-\[
+$$
 P(t_i \mid t_{i-1})
-\]
+$$
 
 Example:
 
-\[
+$$
 P(NN \mid DT)=0.8
-\]
+$$
 
 This says that, in the model, a noun follows a determiner with probability 0.8.
 
 A maximum-likelihood estimate from tagged training data is:
 
-\[
+$$
 P(B\mid A)=
 \frac{\text{Count}(A\rightarrow B)}
 {\text{Count}(A\text{ as a previous tag})}
-\]
+$$
 
 For each previous tag, its outgoing transition probabilities should sum to 1, including any explicit sentence-ending state if the model uses one.
 
@@ -105,25 +105,25 @@ For each previous tag, its outgoing transition probabilities should sum to 1, in
 
 The probability of observing a word given its POS tag:
 
-\[
+$$
 P(w_i \mid t_i)
-\]
+$$
 
 Example:
 
-\[
+$$
 P(book\mid NN)=0.1
-\]
+$$
 
 This says that, among the words emitted by the NN state in this illustrative model, book has probability 0.1.
 
 A maximum-likelihood estimate is:
 
-\[
+$$
 P(w\mid T)=
 \frac{\text{Count}(T\text{ emits }w)}
 {\text{Count}(T)}
-\]
+$$
 
 For each tag, its emission probabilities over the model's vocabulary should sum to 1.
 
@@ -141,15 +141,15 @@ HMM probabilities can be estimated from an already POS-tagged corpus.
 
 Suppose the tag DT occurs 100 times as a previous tag, and it is followed by NN 80 times:
 
-\[
+$$
 P(NN\mid DT)=\frac{80}{100}=0.8
-\]
+$$
 
 Suppose NN occurs 200 times and emits the word book 20 times:
 
-\[
+$$
 P(book\mid NN)=\frac{20}{200}=0.1
-\]
+$$
 
 The counts are collected from labelled training examples. At prediction time, the model uses the learned probabilities to infer tags for a new sentence.
 
@@ -163,28 +163,28 @@ If a transition or word-tag combination never appears in training, a raw frequen
 
 Let:
 
-- \(W=(w_1,w_2,\ldots,w_n)\) be the observed words.
-- \(T=(t_1,t_2,\ldots,t_n)\) be a candidate POS-tag sequence.
+- $W=(w_1,w_2,\ldots,w_n)$ be the observed words.
+- $T=(t_1,t_2,\ldots,t_n)$ be a candidate POS-tag sequence.
 
 Under the first-order HMM assumptions, the joint probability is:
 
-\[
+$$
 P(W,T)=P(t_1)P(w_1\mid t_1)
 \prod_{i=2}^{n}
 P(t_i\mid t_{i-1})P(w_i\mid t_i)
-\]
+$$
 
 The decoding goal is to find:
 
-\[
+$$
 T^*=\arg\max_T P(W,T)
-\]
+$$
 
 In plain language: among all possible POS-tag sequences, choose the one with the highest probability of producing the observed sentence.
 
 ### Why not check every sequence?
 
-If there are \(K\) possible tags for each of \(N\) words, there can be \(K^N\) candidate tag sequences.
+If there are $K$ possible tags for each of $N$ words, there can be $K^N$ candidate tag sequences.
 
 That grows exponentially with sentence length. Viterbi finds the best sequence more efficiently using dynamic programming.
 
@@ -196,29 +196,29 @@ It does not commit to one tag for the entire sentence at each step. Instead, it 
 
 ### Recurrence
 
-Let \(V_i(t)\) be the highest probability of any path that explains the first \(i\) words and ends in tag \(t\) at position \(i\).
+Let $V_i(t)$ be the highest probability of any path that explains the first $i$ words and ends in tag $t$ at position $i$.
 
 Initialization:
 
-\[
+$$
 V_1(t)=P(t)P(w_1\mid t)
-\]
+$$
 
-Recurrence for positions \(i>1\):
+Recurrence for positions $i>1$:
 
-\[
+$$
 V_i(t)=P(w_i\mid t)
 \max_{t'}
 \left[V_{i-1}(t')P(t\mid t')\right]
-\]
+$$
 
-For each current tag \(t\), also store the previous tag \(t'\) that achieved the maximum. This stored choice is the **backpointer**.
+For each current tag $t$, also store the previous tag $t'$ that achieved the maximum. This stored choice is the **backpointer**.
 
 Termination:
 
-\[
+$$
 t_N^*=\arg\max_t V_N(t)
-\]
+$$
 
 Backtracking follows the stored pointers from the final tag to the first tag to recover the best complete sequence.
 
@@ -259,24 +259,24 @@ Rows represent the previous tag; columns represent the current tag.
 | NN | 0.3 | 0.7 |
 | VB | 0.8 | 0.2 |
 
-For example, \(P(NN\mid VB)=0.8\).
+For example, $P(NN\mid VB)=0.8$.
 
 ### Step 3 — Emission probabilities
 
-| Word | \(P(word\mid NN)\) | \(P(word\mid VB)\) |
+| Word | $P(word\mid NN)$ | $P(word\mid VB)$ |
 |---|---:|---:|
 | Can | 0.1 | 0.6 |
 | fish | 0.7 | 0.1 |
 
 ### Step 4 — Initialize the first word, Can
 
-\[
+$$
 V_1(NN)=P(NN)P(Can\mid NN)=0.6\times0.1=0.06
-\]
+$$
 
-\[
+$$
 V_1(VB)=P(VB)P(Can\mid VB)=0.4\times0.6=0.24
-\]
+$$
 
 | First word: Can | Score |
 |---|---:|
@@ -287,35 +287,35 @@ V_1(VB)=P(VB)P(Can\mid VB)=0.4\times0.6=0.24
 
 For the current tag NN, consider both previous tags:
 
-\[
+$$
 \begin{aligned}
 \text{From NN: }&0.06\times0.3=0.018\\
 \text{From VB: }&0.24\times0.8=0.192
 \end{aligned}
-\]
+$$
 
 Choose the larger previous score, then multiply by the emission probability:
 
-\[
+$$
 V_2(NN)=\max(0.018,0.192)\times0.7
 =0.1344
-\]
+$$
 
 The backpointer for current NN is **VB**.
 
 For the current tag VB:
 
-\[
+$$
 \begin{aligned}
 \text{From NN: }&0.06\times0.7=0.042\\
 \text{From VB: }&0.24\times0.2=0.048
 \end{aligned}
-\]
+$$
 
-\[
+$$
 V_2(VB)=\max(0.042,0.048)\times0.1
 =0.0048
-\]
+$$
 
 The backpointer for current VB is **VB**.
 
@@ -330,9 +330,9 @@ The highest final score is 0.1344, ending in NN. Its backpointer is VB.
 
 Therefore, the best path is:
 
-\[
+$$
 \boxed{Can/VB\rightarrow fish/NN}
-\]
+$$
 
 The model chooses Can as a verb and fish as a noun under the illustrative probabilities.
 
@@ -353,24 +353,24 @@ The dynamic-programming principle is that the best path ending in a particular c
 
 Let:
 
-- \(N\) = number of words.
-- \(K\) = number of possible POS tags.
+- $N$ = number of words.
+- $K$ = number of possible POS tags.
 
-At each word position, each of the \(K\) current tags checks \(K\) previous tags.
+At each word position, each of the $K$ current tags checks $K$ previous tags.
 
 Therefore:
 
-\[
+$$
 \boxed{\text{Time complexity}=O(NK^2)}
-\]
+$$
 
 Storing the score and backpointer for each position and tag takes:
 
-\[
+$$
 \boxed{\text{Space complexity}=O(NK)}
-\]
+$$
 
-This is much more efficient than enumerating all \(K^N\) complete tag sequences.
+This is much more efficient than enumerating all $K^N$ complete tag sequences.
 
 ## 11. Limitations of a basic HMM POS tagger
 
@@ -390,25 +390,25 @@ This is much more efficient than enumerating all \(K^N\) complete tag sequences.
 | Observations | Words |
 | Markov assumption | Current tag depends on the previous tag |
 | Initial probability | Probability of the first tag |
-| Transition probability | \(P(t_i\mid t_{i-1})\) |
-| Emission probability | \(P(w_i\mid t_i)\) |
+| Transition probability | $P(t_i\mid t_{i-1})$ |
+| Emission probability | $P(w_i\mid t_i)$ |
 | Viterbi | Finds the most probable hidden-state sequence |
 | Backpointer | Stores the previous tag that gave the best score |
 | Dynamic programming | Reuses best partial solutions instead of enumerating every full path |
-| Time complexity | \(O(NK^2)\) |
-| Space complexity | \(O(NK)\) |
+| Time complexity | $O(NK^2)$ |
+| Space complexity | $O(NK)$ |
 
 ## 13. Self-check questions
 
 Try answering these without looking at the explanations.
 
 1. In POS tagging with HMM, what is hidden and what is observable?
-2. What is the difference between \(P(NN\mid DT)\) and \(P(book\mid NN)\)?
+2. What is the difference between $P(NN\mid DT)$ and $P(book\mid NN)$?
 3. Why can an unseen word cause a zero-probability problem?
 4. What does the Viterbi backpointer store?
 5. Why does Viterbi consider every previous tag when updating a current tag?
 6. Is Viterbi greedy? Explain the difference.
-7. What are the time and space complexities in terms of \(N\) words and \(K\) tags?
+7. What are the time and space complexities in terms of $N$ words and $K$ tags?
 
 ---
 
