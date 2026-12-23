@@ -17,10 +17,11 @@ A structured, practical set of notes for learning Natural Language Processing (N
 | [02. Text Preprocessing](02-text-preprocessing.md) | Cleaning, normalization, spelling correction, stopwords, emojis, tokenization, stemming, lemmatization |
 | [03. Text Representation](03-text-representation.md) | One-hot encoding, BoW, document-term matrix, N-grams, TF-IDF (in progress) |
 | [04. Word Embeddings and Word2Vec](04-word-embeddings-word2vec.md) | Word embeddings, Word2Vec, CBOW, Skip-gram (Game of Thrones practical pending) |
-| 05. NLP with Machine Learning | Coming next |
-| 06. Deep Learning for NLP | Coming next |
-| 07. Transformers | Coming next |
-| 08. LLMs and Generative AI | Coming next |
+| [05. POS Tagging, HMM and Viterbi](05-pos-tagging-hmm-viterbi.md) | POS tagging, hidden states, initial/transition/emission probabilities, Viterbi decoding |
+| 06. NLP with Machine Learning | Coming next |
+| 07. Deep Learning for NLP | Coming next |
+| 08. Transformers | Coming next |
+| 09. LLMs and Generative AI | Coming next |
 
 ## Sources and scope
 
